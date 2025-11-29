@@ -1,6 +1,7 @@
 // initialize variables
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
+resetBtn = document.getElementById("reset");
 let isPouring = false;
 //last mouse coordinates
 let lastMouseX = null;
@@ -15,6 +16,20 @@ const radius = 5;
 canvas.width = canvas.clientWidth;
 canvas.height = canvas.clientHeight;
 
+
+// reset mug
+const reset = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    isPouring = false;
+    lastMouseX = null;
+    lastMouseY = null;
+    lastMilkX = null;
+    lastMilkY = null;
+    milkRadius = radius;
+}
+
+//reset Button
+resetBtn.addEventListener("click", () => reset())
 // reset last positions
 const resetLastPos = () => {
     lastMouseX = null;
@@ -52,7 +67,7 @@ const drawMilkLoop = () => {
     const moved = lastMilkX !== lastMouseX || lastMilkY !== lastMouseY;
 
     if (!moved) {
-        // mouse is still — grow the milk 
+        // grow milk when mouse is still 
         milkRadius += 0.3; //speed of milk  growth
         ctx.beginPath();
         ctx.arc(lastMouseX, lastMouseY, milkRadius, 0, Math.PI * 2);
@@ -81,7 +96,7 @@ canvas.addEventListener("mousedown", (event) => {
 });
 
 // stop pouring
-canvas.addEventListener("mouseup", () => {
+window.addEventListener("mouseup", () => {
     isPouring = false;
     resetLastPos();
 });

@@ -9,7 +9,7 @@ html, body {
 }
 
 body {
-    background-color: rgb(9, 4, 41);
+    background-color: gray;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -17,7 +17,45 @@ body {
 }
 canvas {
     width: 50vw;
+    max-width: 500px;
     background-color: rgb(64, 43, 26);
     border-radius: 50%;
     aspect-ratio: 1/1;
+}
+
+#title {
+    position: absolute;
+    top: 0;
+    margin: 30px;
+    font-weight: bold;
+    color: rgb(168, 168, 32);
+    font-size: 7vw;
+    text-shadow: 0 0 2px white;
+    border: 2px solid black;
+    padding: 0 16px;
+}
+
+/* reset Button style */
+#reset {
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 30px;
+    padding: 0 16px;
+    height: 48px;
+    background-color: #FCFCFD;
+    color: #36395A;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+#reset:hover {
+    transform: translateY(-2px);
+}
+#reset:active {
+  transform: translateY(2px);
 }
